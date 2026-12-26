@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Conrad Challenge China Requirement 4: Direct-link accessible, hidden from search engines by default -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Incorporation of Embodied AI and VLAM for Radiation-Safe Satellite Maintenance</title>
+
+  <!-- Clear, High-Legibility Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <meta name="description" content="Incorporation of Embodied AI and VLAM for Radiation-Safe Satellite Maintenance." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React 18 & Babel Standalone CDNs (Zero npm build step needed for GitHub Pages) -->
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #050714;
+      color: #F5F5F7;
+    }
+    body {
+      margin: 0;
+      background-color: #050714;
+      color: #F5F5F7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.03em; }
+    .font-sans-clean { font-family: 'Inter', sans-serif; }
+    .font-mono-clean { font-family: 'JetBrains Mono', monospace; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .linear-glow {
+      background:
+        radial-gradient(ellipse 55% 42% at 50% -8%, rgba(126, 147, 255, 0.18), transparent 72%),
+        radial-gradient(ellipse 35% 30% at 85% 20%, rgba(207, 203, 191, 0.07), transparent 70%);
+    }
+    .linear-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .linear-card:hover {
+      border-color: rgba(255,255,255,0.22);
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+    }
+    .linear-kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .linear-hairline { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.22, 1, .36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @keyframes spinRig {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Complete Self-Contained React Application Source -->
+  <script type="text/babel" id="app-source">
+    const { useState, useEffect, useMemo, useRef, Component } = React;
+
+    class ErrorBoundary extends Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, message: '' };
+      }
+      static getDerivedStateFromError(error) {
+        return { hasError: true, message: error?.message || 'Unexpected render error' };
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-screen bg-[#050714] text-[#F5F5F7] flex items-center justify-center p-6">
+              <div className="max-w-lg rounded-xl border border-[#CFCBBF]/40 bg-[#1B2340]/60 p-6 space-y-2">
+                <h1 className="text-lg font-bold">Embodied AI Preview Recovery</h1>
+                <p className="text-sm text-[#F5F5F7]/80 break-words">{this.state.message}</p>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    // ============================================================================
+    // MEDIA CONFIGURATION (PRE-WIRED WITH YOUR YOUTUBE VIDEO, 5 PHOTOS & 4 CLIPS)
+    // Tip: Drop your exact image/video files next to index.html in GitHub (or inside
+    // an images/ or videos/ folder), OR click "Edit Media" -> Upload -> "Export HTML".
+    // ============================================================================
+    const MEDIA_CONFIG = /*__MEDIA_START__*/{
+  "heroBackdropUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85",
+  "mainParallaxImageUrl": "images/robotic-arms.jpg",
+  "pitchVideoUrl": "https://youtu.be/rW2olNDqN_c?si=G0mDeJgw3gTbxdH8",
+  "teamPhotos": [
+    {
+      "id": "founders",
+      "title": "Shanice & Tiffany",
+      "caption": "Distinction Award at IEEE Young Engineers Conference 2026.",
+      "imageUrl": "images/team.jpg"
+    },
+    {
+      "id": "hkulab",
+      "title": "Our Robotics & ROS Workstation",
+      "caption": "Ubuntu ROS pipeline driving our bimanual arm and spinning platform.",
+      "imageUrl": "images/lab-setup.jpg"
+    }
+  ],
+  "innovationPhotos": [
+    {
+      "id": "wide-arms",
+      "title": "Bimanual Arms & Spinning Rig",
+      "caption": "Full bench setup with Piper/AgileX robotic arms and motorized rotating platform.",
+      "imageUrl": "images/robotic-arms.jpg"
+    },
+    {
+      "id": "main-task",
+      "title": "Moving-Target Block Task",
+      "caption": "Autonomous grasping and sorting while the platform rotates.",
+      "imageUrl": "images/main-task.jpg"
+    },
+    {
+      "id": "gear-task",
+      "title": "Precision Gear Placement",
+      "caption": "Placing mechanical gears accurately onto a moving tray.",
+      "imageUrl": "images/gear-task.jpg"
+    }
+  ],
+  "labVideos": [
+    {
+      "id": "vid-gaze",
+      "page": "innovation",
+      "title": "Live Eye-Gaze Tracking Overlay",
+      "caption": "Orange gaze fixation circles track human focus during moving grasps.",
+      "videoUrl": "videos/gaze-tracking.mp4"
+    },
+    {
+      "id": "vid-teleop",
+      "page": "innovation",
+      "title": "Tiffany Controlling Master–Puppet Arm",
+      "caption": "Recording human teleoperation demonstrations to train our VLAM.",
+      "videoUrl": "videos/teleoperation.mp4"
+    },
+    {
+      "id": "vid-turntable",
+      "page": "progression",
+      "title": "Data Collection: Spinning-Rig Gear Task",
+      "caption": "Placing gears and blocks onto a moving tray under continuous rotation.",
+      "videoUrl": "videos/gear-task.mp4"
+    },
+    {
+      "id": "vid-ros",
+      "page": "progression",
+      "title": "Shanice Running ROS & VLAM Code",
+      "caption": "Real-time Ubuntu ROS data collection and model pipeline execution.",
+      "videoUrl": "videos/ros-code.mp4"
+    }
+  ]
+}
+    /*__MEDIA_END__*/;
+
+    const BRAND_PALETTE = [
+      { name: 'Void Midnight', hex: '#050714' },
+      { name: 'Cosmic Navy', hex: '#1B2340' },
+      { name: 'Nebula Slate', hex: '#6A717B' },
+      { name: 'Astral Dusk Blue', hex: '#313E5E' },
+      { name: 'Galactic Core Cream', hex: '#CFCBBF' }
+    ];
+
+    // ============================================================================
+    // MINIMALIST ARBITRARY SPACE & SCI-FI GEOMETRIC ICONS
+    // ============================================================================
+    const GlyphOrbit = ({ className = 'w-5 h-5' }) => (
+      <svg viewBox="0 0 24 24" fill="none" className={className}>
+        <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+    );
+    const GlyphStar = ({ className = 'w-5 h-5' }) => (
+      <svg viewBox="0 0 24 24" fill="none" className={className}>
+        <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+    const GlyphHex = ({ className = 'w-5 h-5' }) => (
+      <svg viewBox="0 0 24 24" fill="none" className={className}>
+        <polygon points="12,2.5 20,7 20,17 12,21.5 4,17 4,7" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+    );
+    const GlyphRadar = ({ className = 'w-5 h-5' }) => (
+      <svg viewBox="0 0 24 24" fill="none" className={className}>
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" strokeDasharray="14 5" />
+        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    );
+    const GlyphPulse = ({ className = 'w-5 h-5' }) => (
+      <svg viewBox="0 0 24 24" fill="none" className={className}>
+        <path d="M2 12H6.5L9.5 5L13 19L16 10L18 12H22" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+    const GlyphGate = ({ className = 'w-5 h-5' }) => (
+      <svg viewBox="0 0 24 24" fill="none" className={className}>
+        <path d="M4 8V4H8M16 4H20V8M20 16V20H16M8 20H4V16" stroke="currentColor" strokeWidth="1.7" />
+        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    );
+    const EmbodiedEmblem = ({ className = 'w-7 h-7' }) => (
+      <svg viewBox="0 0 100 100" fill="none" className={className}>
+        <rect x="10" y="10" width="80" height="80" rx="14" stroke="#6A717B" strokeOpacity="0.5" strokeWidth="2.5" />
+        <ellipse cx="50" cy="50" rx="36" ry="17" transform="rotate(-28 50 50)" stroke="#CFCBBF" strokeWidth="3.5" />
+        <circle cx="50" cy="50" r="9" fill="#CFCBBF" />
+      </svg>
+    );
+
+    // Helper: Parse YouTube, Bilibili, or MP4 links cleanly
+    function parseVideoSource(rawInput) {
+      if (!rawInput || !rawInput.trim()) return { type: 'empty', src: '' };
+      const url = rawInput.trim();
+      if (url.startsWith('blob:') || url.startsWith('data:video') || /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(url)) {
+        return { type: 'video', src: url };
+      }
+      if (/^BV[a-zA-Z0-9]+$/i.test(url)) {
+        return {
+          type: 'iframe',
+          src: `https://player.bilibili.com/player.html?bvid=${url}&high_quality=1&danmaku=0&autoplay=0`
+        };
+      }
+      const biliMatch = url.match(/bilibili\.com\/video\/(BV[a-zA-Z0-9]+)/i);
+      if (biliMatch) {
+        return {
+          type: 'iframe',
+          src: `https://player.bilibili.com/player.html?bvid=${biliMatch[1]}&high_quality=1&danmaku=0&autoplay=0`
+        };
+      }
+      const ytMatch = url.match(
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+      );
+      if (ytMatch) {
+        return {
+          type: 'iframe',
+          src: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`
+        };
+      }
+      return { type: 'iframe', src: url };
+    }
+
+    function PitchVideoEmbed({ videoUrl }) {
+      const parsed = parseVideoSource(videoUrl);
+      const ytMatch = (videoUrl || '').match(
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+      );
+      const localFile = typeof window !== 'undefined' && window.location.protocol === 'file:';
+      if (parsed.type === 'iframe' && localFile && ytMatch) {
+        const watchUrl = `https://www.youtube.com/watch?v=${ytMatch[1]}`;
+        return (
+          <a
+            href={watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative block w-full h-full group"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${ytMatch[1]}/hqdefault.jpg`}
+              alt="Watch our innovation video"
+              className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition"
+            />
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="w-16 h-16 rounded-full bg-[#CFCBBF] text-[#050714] flex items-center justify-center text-xl shadow-lg">
+                &#9654;
+              </span>
+            </span>
+            <span className="absolute bottom-3 left-3 text-xs text-white bg-black/65 px-2.5 py-1 rounded-md">
+              Watch on YouTube
+            </span>
+          </a>
+        );
+      }
+      if (parsed.type === 'iframe') {
+        return (
+          <iframe
+            src={parsed.src}
+            title="Embodied AI Innovation Video"
+            className="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        );
+      }
+      if (parsed.type === 'video') {
+        return <video src={parsed.src} controls className="w-full h-full" />;
+      }
+      return <div className="w-full h-full flex items-center justify-center text-sm text-white/50">No video set</div>;
+    }
+
+    // Concise 5-Stream Data (1 short line each for effortless reading)
+    const DATA_STREAMS = [
+      {
+        id: 'vision',
+        name: 'Camera Vision',
+        icon: GlyphGate,
+        summary: '3D workspace cameras track tools, trays, and satellite components.',
+        why: 'Handles shadows and unfamiliar hardware.'
+      },
+      {
+        id: 'gaze',
+        name: 'Eye Gaze',
+        icon: GlyphRadar,
+        summary: 'Tracks exact human visual focus during demonstrations.',
+        why: 'Ignores background clutter and harsh orbital glare.'
+      },
+      {
+        id: 'trajectory',
+        name: 'Arm Motion',
+        icon: GlyphOrbit,
+        summary: 'Records smooth master–puppet robotic joint trajectories via ROS.',
+        why: 'Teaches precise, collision-free movement.'
+      },
+      {
+        id: 'emg',
+        name: 'EMG Muscle',
+        icon: GlyphPulse,
+        summary: 'Measures forearm muscle force and grip stiffness.',
+        why: 'Prevents damage to delicate pins and connectors.'
+      },
+      {
+        id: 'eeg',
+        name: 'EEG Brain',
+        icon: GlyphStar,
+        summary: 'Captures human focus and caution during tricky steps.',
+        why: 'Helps the AI understand human intent, not just motion.'
+      }
+    ];
+
+    // Verbatim 10-Part Brief kept tucked inside an optional Judge Drawer so pages stay super clean
+    const BRIEF_SUMMARY = [
+      { num: '01', title: 'Elevator Pitch', text: 'Multimodal VLAM robotic arms that autonomously handle glare, shadows, and orbital repairs—protecting astronauts from radiation during spacewalks in a $3.18B+ on-orbit servicing market.' },
+      { num: '02', title: 'Team', text: 'Shanice & Tiffany: VEX Robotics alumnae, HKU InfoBodied AI Lab interns under Prof. Yang Yanchao (ALOHA arms, ROS, OpenPI), IEEE Young Engineers Conference Distinction winners, and HKUST physics.' },
+      { num: '03', title: 'Opportunity', text: 'Spacewalks expose crew to radiation, teleoperation suffers from signal delay, and discarding broken satellites creates debris. Autonomous servicing extends satellite lifespans safely.' },
+      { num: '04', title: 'Innovation', text: 'Fuses 5 streams—Vision, Eye Gaze, Trajectories, EMG, and EEG—via Transformers and OpenPI on ROS-controlled bimanual arms, tested on a centripetal spinning microgravity platform.' },
+      { num: '05', title: 'Validation', text: '4 stages: (1) Trajectory-only baseline, (2) EMG/EEG/Gaze ablation, (3) Glare & distraction tests, and (4) Spinning-platform trials on mock satellite tasks.' },
+      { num: '06–10', title: 'Market, GTM & Business Model', text: 'Software-first AI control layer licensed to university space labs, servicing startups, and aerospace operators. Seeking HK$3–5M over 2 years across grants and R&D partnerships.' }
+    ];
+
+    // Smart Image card that tries root path & images/ subfolder automatically
+    function SmartPhotoCard({ item, editMode, onUpdate, onExpand, onImageLoaded }) {
+      const candidates = useMemo(() => {
+        const raw = item.imageUrl || '';
+        if (!raw) return [];
+        if (raw.startsWith('data:') || raw.startsWith('blob:') || raw.startsWith('http')) return [raw];
+        const trimmed = raw.trim();
+        const noSpaceBeforeExt = trimmed.replace(/\s+\./g, '.');
+        return Array.from(new Set([
+          encodeURI(trimmed),
+          encodeURI(noSpaceBeforeExt),
+          encodeURI(`images/${trimmed}`),
+          encodeURI(`images/${noSpaceBeforeExt}`),
+          trimmed,
+          noSpaceBeforeExt
+        ]));
+      }, [item.imageUrl]);
+
+      const [tryIdx, setTryIdx] = useState(0);
+      const [failed, setFailed] = useState(false);
+
+      useEffect(() => {
+        setTryIdx(0);
+        setFailed(false);
+      }, [item.imageUrl]);
+
+      const activeSrc = candidates[tryIdx] || '';
+
+      return (
+        <div className="rounded-xl linear-card overflow-hidden flex flex-col justify-between transition hover:border-[#CFCBBF]/50">
+          <div className="relative aspect-[16/10] bg-[#050714] flex items-center justify-center overflow-hidden group">
+            {activeSrc && !failed ? (
+              <img
+                src={activeSrc}
+                alt={item.title}
+                onLoad={() => onImageLoaded && onImageLoaded(item.id)}
+                onClick={() => onExpand({ ...item, resolvedUrl: activeSrc })}
+                onError={() => {
+                  if (tryIdx + 1 < candidates.length) {
+                    setTryIdx(tryIdx + 1);
+                  } else {
+                    setFailed(true);
+                  }
+                }}
+                className="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div className="p-5 text-center space-y-2.5">
+                <GlyphGate className="w-6 h-6 mx-auto text-[#CFCBBF]/80" />
+                <div className="text-xs font-medium text-[#F5F5F7]/85">{item.title}</div>
+                {item.imageUrl && (
+                  <div className="font-mono-clean text-[11px] text-[#CFCBBF]/75 bg-[#1B2340]/70 px-2.5 py-1 rounded inline-block">
+                    {item.imageUrl}
+                  </div>
+                )}
+                <div>
+                  <label className="mt-1 inline-block px-3 py-1.5 rounded-lg bg-[#CFCBBF] text-[#050714] text-xs font-semibold cursor-pointer hover:bg-white transition">
+                    Choose Photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        compressImageToDataUrl(file, (dataUrl) => onUpdate(item.id, { imageUrl: dataUrl }));
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {editMode && activeSrc && !failed && (
+              <label className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#050714]/85 border border-[#CFCBBF]/40 text-xs font-medium text-[#CFCBBF] cursor-pointer">
+                Swap
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => onUpdate(item.id, { imageUrl: reader.result });
+                    reader.readAsDataURL(file);
+                  }}
+                />
+              </label>
+            )}
+          </div>
+
+          <div className="p-4 space-y-1">
+            <h3 className="font-display text-base font-semibold text-white">{item.title}</h3>
+            {editMode ? (
+              <input
+                type="text"
+                value={item.caption}
+                onChange={(e) => onUpdate(item.id, { caption: e.target.value })}
+                className="w-full px-2.5 py-1.5 rounded bg-[#050714] border border-[#6A717B]/40 text-sm text-white"
+              />
+            ) : (
+              <p className="text-sm text-[#F5F5F7]/75 leading-snug">{item.caption}</p>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // Smart Lab Video Clip Card (supports local MP4/MOV upload, repo relative path, or YouTube/Bilibili URL)
+    function SmartVideoCard({ item, editMode, onUpdate }) {
+      const candidates = useMemo(() => {
+        const raw = item.videoUrl || '';
+        if (!raw) return [];
+        if (raw.startsWith('blob:') || raw.startsWith('data:') || raw.startsWith('http')) return [raw];
+        const trimmed = raw.trim();
+        const noSpaceBeforeExt = trimmed.replace(/\s+\./g, '.');
+        return Array.from(new Set([
+          encodeURI(trimmed),
+          encodeURI(noSpaceBeforeExt),
+          encodeURI(`videos/${trimmed}`),
+          encodeURI(`videos/${noSpaceBeforeExt}`),
+          trimmed,
+          noSpaceBeforeExt
+        ]));
+      }, [item.videoUrl]);
+
+      const parsed = useMemo(() => parseVideoSource(item.videoUrl), [item.videoUrl]);
+      const [tryIdx, setTryIdx] = useState(0);
+      const [videoFailed, setVideoFailed] = useState(false);
+
+      useEffect(() => {
+        setTryIdx(0);
+        setVideoFailed(false);
+      }, [item.videoUrl]);
+
+      const activeVideoSrc = parsed.type === 'video' ? (candidates[tryIdx] || parsed.src) : parsed.src;
+
+      return (
+        <div className="rounded-xl linear-card overflow-hidden flex flex-col justify-between">
+          <div className="relative aspect-video bg-[#050714] flex items-center justify-center overflow-hidden">
+            {parsed.type === 'video' && !videoFailed ? (
+              <video
+                key={activeVideoSrc}
+                src={activeVideoSrc}
+                controls
+                autoPlay
+                loop
+                playsInline
+                muted
+                onError={() => {
+                  if (tryIdx + 1 < candidates.length) {
+                    setTryIdx(tryIdx + 1);
+                  } else {
+                    setVideoFailed(true);
+                  }
+                }}
+                className="w-full h-full object-cover bg-black"
+              />
+            ) : parsed.type === 'iframe' ? (
+              <iframe
+                key={parsed.src}
+                src={parsed.src}
+                title={item.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            ) : (
+              <div className="p-5 text-center space-y-2.5">
+                <GlyphPulse className="w-6 h-6 mx-auto text-[#CFCBBF]" />
+                <div className="text-sm font-medium text-white">{item.title}</div>
+                {item.videoUrl && (
+                  <div className="font-mono-clean text-[11px] text-[#CFCBBF]/75 bg-[#1B2340]/70 px-2.5 py-1 rounded inline-block">
+                    {item.videoUrl}
+                  </div>
+                )}
+                <div>
+                  <label className="mt-1 inline-block px-3.5 py-1.5 rounded-lg bg-[#CFCBBF] text-[#050714] text-xs font-semibold cursor-pointer hover:bg-white transition">
+                    Select Video Clip
+                    <input
+                      type="file"
+                      accept="video/mp4,video/quicktime,video/webm,video/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        onUpdate(item.id, { videoUrl: URL.createObjectURL(file) });
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="p-4 space-y-2">
+            <div>
+              <h3 className="font-display text-base font-semibold text-white">{item.title}</h3>
+              <p className="text-sm text-[#F5F5F7]/75 leading-snug mt-0.5">{item.caption}</p>
+            </div>
+            {editMode && (
+              <div className="flex gap-2 pt-1">
+                <input
+                  type="text"
+                  value={item.videoUrl}
+                  onChange={(e) => onUpdate(item.id, { videoUrl: e.target.value })}
+                  placeholder="YouTube URL or videos/clip.mp4"
+                  className="flex-1 px-2.5 py-1.5 rounded bg-[#050714] border border-[#6A717B]/40 text-xs text-white"
+                />
+                <label className="px-2.5 py-1.5 rounded bg-[#313E5E] text-xs font-medium text-[#CFCBBF] cursor-pointer">
+                  File
+                  <input
+                    type="file"
+                    accept="video/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      onUpdate(item.id, { videoUrl: URL.createObjectURL(file) });
+                    }}
+                  />
+                </label>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // Helper: Compress uploaded photo cleanly so "Export HTML" embeds all 5 photos right inside index.html
+    function compressImageToDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1400;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.84));
+        };
+        img.onerror = () => callback(ev.target.result);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ============================================================================
+    // MAIN APPLICATION
+    // ============================================================================
+    function App() {
+      const VALID_PAGES = ['home', 'innovation', 'progression', 'contact'];
+      const [activePage, setActivePage] = useState(() => {
+        const h = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+        return VALID_PAGES.includes(h) ? h : 'home';
+      });
+
+      const [activeStream, setActiveStream] = useState(DATA_STREAMS[1]); // Eye Gaze default
+      const [rpmLevel, setRpmLevel] = useState(18);
+      const [glareLevel, setGlareLevel] = useState(65);
+      const [isSpinning, setIsSpinning] = useState(true);
+
+      const [scrollY, setScrollY] = useState(0);
+      const [editMediaMode, setEditMediaMode] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [lightboxItem, setLightboxItem] = useState(null);
+      const [briefOpen, setBriefOpen] = useState(false);
+      const [brandOpen, setBrandOpen] = useState(false);
+      const [downloadedNotice, setDownloadedNotice] = useState(false);
+      const [copiedEmail, setCopiedEmail] = useState(false);
+
+      const [heroBackdropImg, setHeroBackdropImg] = useState(MEDIA_CONFIG.heroBackdropUrl);
+      const [mainParallaxImg, setMainParallaxImg] = useState(MEDIA_CONFIG.mainParallaxImageUrl || 'images/robotic-arms.jpg');
+      const mainParallaxRef = useRef(null);
+      const [pitchVideoUrl, setPitchVideoUrl] = useState(MEDIA_CONFIG.pitchVideoUrl);
+      const pitchWatchUrl = useMemo(() => {
+        const m = (pitchVideoUrl || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+        return m ? `https://www.youtube.com/watch?v=${m[1]}` : '';
+      }, [pitchVideoUrl]);
+      const [teamPhotos, setTeamPhotos] = useState(MEDIA_CONFIG.teamPhotos);
+      const [innovationPhotos, setInnovationPhotos] = useState(MEDIA_CONFIG.innovationPhotos);
+      const [labVideos, setLabVideos] = useState(MEDIA_CONFIG.labVideos);
+      const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+      const [loadedPhotoIds, setLoadedPhotoIds] = useState({});
+      const [batchMatchCount, setBatchMatchCount] = useState(0);
+
+      const markPhotoLoaded = (id) => {
+        setLoadedPhotoIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+      };
+
+      // 1-Click Batch Auto-Matcher: Select all 5 photos + 4 .MOV clips at once!
+      const handleBatchFilesUpload = (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let matched = 0;
+
+        files.forEach((file) => {
+          const n = file.name.toLowerCase();
+          const isVid = file.type.startsWith('video/') || /\.(mov|mp4|webm)$/i.test(n);
+
+          if (isVid) {
+            const blobUrl = URL.createObjectURL(file);
+            if (n.includes('gaze') || n.includes('main')) {
+              updateLabVideo('vid-gaze', { videoUrl: blobUrl });
+              matched++;
+            } else if (n.includes('tiffany') || n.includes('control')) {
+              updateLabVideo('vid-teleop', { videoUrl: blobUrl });
+              matched++;
+            } else if (n.includes('gear') || n.includes('data')) {
+              updateLabVideo('vid-turntable', { videoUrl: blobUrl });
+              matched++;
+            } else if (n.includes('shanice') || n.includes('code')) {
+              updateLabVideo('vid-ros', { videoUrl: blobUrl });
+              matched++;
+            }
+          } else {
+            if (n.includes('team') || n.includes('shanice')) {
+              matched++;
+              compressImageToDataUrl(file, (url) => updateTeamPhoto('founders', { imageUrl: url }));
+            } else if (n.includes('lab') || n.includes('setup')) {
+              matched++;
+              compressImageToDataUrl(file, (url) => updateTeamPhoto('hkulab', { imageUrl: url }));
+            } else if (n.includes('wide') || n.includes('arms')) {
+              matched++;
+              compressImageToDataUrl(file, (url) => updateInnovationPhoto('wide-arms', { imageUrl: url }));
+            } else if (n.includes('main')) {
+              matched++;
+              compressImageToDataUrl(file, (url) => updateInnovationPhoto('main-task', { imageUrl: url }));
+            } else if (n.includes('gear') || n.includes('close')) {
+              matched++;
+              compressImageToDataUrl(file, (url) => updateInnovationPhoto('gear-task', { imageUrl: url }));
+            }
+          }
+        });
+
+        setBatchMatchCount(matched);
+      };
+
+      const navigatePage = (page) => {
+        setActivePage(page);
+        setMobileMenuOpen(false);
+        window.location.hash = page === 'home' ? '' : `#/${page}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      useEffect(() => {
+        const onHashChange = () => {
+          const h = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+          setActivePage(VALID_PAGES.includes(h) ? h : 'home');
+        };
+        const onScroll = () => setScrollY(window.scrollY || 0);
+        window.addEventListener('hashchange', onHashChange);
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        return () => {
+          window.removeEventListener('hashchange', onHashChange);
+          window.removeEventListener('scroll', onScroll);
+          observer.disconnect();
+        };
+      }, [activePage]);
+
+      const updateTeamPhoto = (id, updates) =>
+        setTeamPhotos((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
+      const updateInnovationPhoto = (id, updates) =>
+        setInnovationPhotos((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
+      const updateLabVideo = (id, updates) =>
+        setLabVideos((prev) => prev.map((v) => (v.id === id ? { ...v, ...updates } : v)));
+
+      const parsedPitchVideo = useMemo(() => parseVideoSource(pitchVideoUrl), [pitchVideoUrl]);
+
+      const simulatedMetrics = useMemo(() => {
+        const baseline = Math.max(38, Math.round(90 - glareLevel * 0.5 - (rpmLevel - 10) * 0.4));
+        const multimodal = Math.max(80, Math.round(96 - glareLevel * 0.12 - (rpmLevel - 10) * 0.14));
+        return { baseline, multimodal, gain: multimodal - baseline };
+      }, [glareLevel, rpmLevel]);
+
+      // Standalone index.html Exporter for GitHub Pages
+      const downloadStandaloneHtml = () => {
+        try {
+          const appSourceEl = document.getElementById('app-source');
+          if (!appSourceEl) return;
+          const cleanUrl = (u) => (u && u.startsWith('blob:') ? '' : u || '');
+          const exportObj = {
+            heroBackdropUrl: cleanUrl(heroBackdropImg),
+            mainParallaxImageUrl: cleanUrl(mainParallaxImg),
+            pitchVideoUrl: cleanUrl(pitchVideoUrl),
+            teamPhotos: teamPhotos.map((p) => ({ ...p, imageUrl: cleanUrl(p.imageUrl) })),
+            innovationPhotos: innovationPhotos.map((p) => ({ ...p, imageUrl: cleanUrl(p.imageUrl) })),
+            labVideos: labVideos.map((v) => ({ ...v, videoUrl: cleanUrl(v.videoUrl) }))
+          };
+
+          const safeJson = JSON.stringify(exportObj, null, 2).replace(/<\//g, '<\\/');
+          const updatedBabel = appSourceEl.textContent.replace(
+            /\/\*__MEDIA_START__\*\/[\s\S]*?\/\*__MEDIA_END__\*\//,
+            '/*__MEDIA_START__*/' + safeJson + '/*__MEDIA_END__*/'
+          );
+
+          const openScript = '<scr' + 'ipt';
+          const closeScript = '</scr' + 'ipt>';
+          const fullHtml = [
+            '<!DOCTYPE html>',
+            '<html lang="en">',
+            '<head>',
+            '  <meta charset="UTF-8" />',
+            '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+            '  <meta name="robots" content="noindex, nofollow" />',
+            '  <title>Incorporation of Embodied AI and VLAM for Radiation-Safe Satellite Maintenance</title>',
+            '  <link rel="preconnect" href="https://fonts.googleapis.com" />',
+            '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
+            '  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />',
+            `  ${openScript} src="https://cdn.tailwindcss.com">${closeScript}`,
+            `  ${openScript} crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js">${closeScript}`,
+            `  ${openScript} crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js">${closeScript}`,
+            `  ${openScript} crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js">${closeScript}`,
+            '  <style>',
+            '    html, body { margin: 0; background-color: #050714; color: #F5F5F7; font-family: "Inter", sans-serif; line-height: 1.6; overflow-x: hidden; scroll-behavior: smooth; }',
+            '    .font-display { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }',
+            '    .font-mono-clean { font-family: "JetBrains Mono", monospace; }',
+            '    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }',
+            '    @keyframes spinRig { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }',
+            '  </style>',
+            '</head>',
+            '<body>',
+            '  <div id="root"></div>',
+            `  ${openScript} type="text/babel" id="app-source">${updatedBabel.replace(/<\/script>/gi, '<\\/script>')}${closeScript}`,
+            '</body>',
+            '</html>'
+          ].join('\n');
+
+          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          setDownloadedNotice(true);
+          setTimeout(() => setDownloadedNotice(false), 2500);
+        } catch (err) {
+          console.error(err);
+        }
+      };
+
+      const NAV_TABS = [
+        { id: 'home', label: 'Home', glyph: GlyphOrbit },
+        { id: 'innovation', label: 'Our Innovation', glyph: GlyphHex },
+        { id: 'progression', label: 'Our Progression', glyph: GlyphRadar },
+        { id: 'contact', label: 'Contact Us', glyph: GlyphStar }
+      ];
+
+      return (
+        <div className="min-h-screen bg-[#050714] text-[#F5F5F7] flex flex-col">
+          {/* CLEAN, EASY-TO-READ STICKY HEADER */}
+          <header className="fixed top-0 inset-x-0 z-40 bg-[#050714]/75 backdrop-blur-xl border-b border-white/[0.08]">
+            <div className="wrap h-14 flex items-center justify-between gap-4">
+              <button
+                onClick={() => navigatePage('home')}
+                className="flex items-center gap-2 text-left focus:outline-none"
+              >
+                <EmbodiedEmblem className="w-6 h-6" />
+                <span className="font-display text-sm font-bold tracking-tight text-white">
+                  Embodied AI
+                </span>
+              </button>
+
+              <nav className="hidden md:flex items-center gap-1 text-[13px] font-medium">
+                {NAV_TABS.map((tab) => {
+                  const active = activePage === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => navigatePage(tab.id)}
+                      className={`px-3 py-1.5 rounded-md transition ${
+                        active
+                          ? 'text-white bg-white/[0.07]'
+                          : 'text-[#F5F5F7]/60 hover:text-white hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => navigatePage('contact')}
+                  className="px-3.5 py-1.5 rounded-md bg-[#CFCBBF] hover:bg-white text-[#050714] text-xs font-semibold transition"
+                >
+                  Contact
+                </button>
+
+                <button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden px-3 py-1.5 rounded-md bg-white/[0.07] text-xs font-medium text-white"
+                >
+                  Menu
+                </button>
+              </div>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="md:hidden px-6 py-4 bg-[#050714] border-b border-white/[0.08] grid grid-cols-2 gap-2">
+                {NAV_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => navigatePage(tab.id)}
+                    className={`px-3 py-2.5 rounded-lg text-sm font-medium text-left ${
+                      activePage === tab.id ? 'bg-[#CFCBBF] text-[#050714]' : 'bg-[#1B2340]/50 text-white'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </header>
+
+          {/* =====================================================================
+              4-TAB CONTENT
+          ===================================================================== */}
+          <main className="pt-16 flex-1">
+            {/* =================================================================
+                TAB 1: HOME — PARALLAX SPACE HERO + MISSION, VALUES & STORY
+            ================================================================= */}
+            {activePage === 'home' && (
+              <div>
+                {/* 1. SPACE PARALLAX HERO */}
+                <section className="relative min-h-[82vh] flex items-center justify-center border-b border-white/[0.08] overflow-hidden linear-glow">
+                  <div
+                    className="absolute inset-0 will-change-transform"
+                    style={{ transform: `translate3d(0, ${scrollY * 0.25}px, 0) scale(1.08)` }}
+                  >
+                    <img
+                      src={heroBackdropImg}
+                      alt="Orbital satellite view"
+                      className="w-full h-full object-cover opacity-40"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#050714]/55 via-[#050714]/45 to-[#050714]" />
+
+                  <div className="relative z-10 wrap w-full py-24 sm:py-32 flex flex-col items-center text-center space-y-6">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.12] text-[11px] font-medium tracking-wide text-[#CFCBBF]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#CFCBBF]" />
+                      <span>Team Embodied AI • Conrad Challenge China</span>
+                    </div>
+
+                    <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-white max-w-4xl leading-[1.08]">
+                      Incorporation of Embodied AI and VLAM for Radiation-Safe Satellite Maintenance
+                    </h1>
+
+                    <p className="text-base sm:text-xl text-[#CFCBBF] max-w-2xl leading-relaxed">
+                      Robots fix the cosmic mess; astronauts skip the spacewalk stress.
+                    </p>
+
+                    <div className="flex flex-wrap justify-center gap-3 pt-2">
+                      <button
+                        onClick={() => navigatePage('innovation')}
+                        className="px-5 py-2.5 rounded-lg bg-[#CFCBBF] hover:bg-white text-[#050714] text-sm font-semibold transition"
+                      >
+                        Watch Video &amp; Innovation &rarr;
+                      </button>
+                      <button
+                        onClick={() => navigatePage('progression')}
+                        className="px-5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-sm font-medium text-white transition"
+                      >
+                        Our Progression
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 1B. MAIN IMAGE PARALLAX BAND */}
+                <section
+                  ref={mainParallaxRef}
+                  className="reveal relative h-72 sm:h-96 overflow-hidden border-b border-white/[0.08] bg-[#050714] flex items-end"
+                >
+                  <div
+                    className="absolute inset-0 will-change-transform"
+                    style={{
+                      transform: `translate3d(0, ${Math.max(-70, Math.min(70, ((scrollY - (mainParallaxRef.current?.offsetTop || 0) + 300) * 0.12)))}px, 0) scale(1.5)`
+                    }}
+                  >
+                    <img
+                      src={mainParallaxImg}
+                      alt="Bimanual robotic arms and spinning rig"
+                      className="w-full h-full object-cover opacity-85"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#050714] via-transparent to-[#050714]/95" />
+                  <div className="relative z-10 wrap w-full pb-8">
+                    <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#CFCBBF]/80">
+                      Real Hardware • Bimanual Arms &amp; Rotating Microgravity Rig
+                    </span>
+                  </div>
+                </section>
+
+                {/* 1C. LINEAR-STYLE NUMBERED PIPELINE */}
+                <section className="reveal py-16 sm:py-20 border-b border-white/[0.08]">
+                  <div className="wrap space-y-10">
+                    <div className="max-w-2xl space-y-3">
+                      <div className="linear-kicker font-mono-clean text-[#CFCBBF]/70">How it works</div>
+                      <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-[1.15]">
+                        One closed loop from human intent to orbital repair.
+                      </h2>
+                    </div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.09] border border-white/[0.09] rounded-xl overflow-hidden">
+                      {[
+                        { n: '01', title: 'Sense', desc: 'Fuse vision, force, and biosignal inputs from the human operator.' },
+                        { n: '02', title: 'Learn', desc: 'Train a vision-language-action model on bimanual demonstrations.' },
+                        { n: '03', title: 'Adapt', desc: 'Validate manipulation on a rotating microgravity test rig.' },
+                        { n: '04', title: 'Maintain', desc: 'Deploy an autonomous control layer on existing servicing arms.' }
+                      ].map((s) => (
+                        <div key={s.n} className="bg-[#050714] p-6 space-y-3">
+                          <div className="font-mono-clean text-xs text-[#CFCBBF]/70">{s.n}</div>
+                          <h3 className="font-display text-lg font-bold text-white">{s.title}</h3>
+                          <p className="text-sm text-[#F5F5F7]/60 leading-relaxed">{s.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+
+                {/* 2. MISSION, VISION & VALUES (SHORT & EASY TO READ) */}
+                <section className="reveal py-16 sm:py-20 border-b border-white/[0.08]">
+                  <div className="wrap space-y-8">
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                      Mission &amp; Values
+                    </h2>
+
+                    <div className="grid md:grid-cols-3 gap-6">
+                      {[
+                        {
+                          glyph: GlyphGate,
+                          tag: 'Mission',
+                          title: 'Protect Astronauts',
+                          desc: 'Keep astronauts safe inside while AI robotic arms handle high-radiation repairs outside.'
+                        },
+                        {
+                          glyph: GlyphOrbit,
+                          tag: 'Vision',
+                          title: 'Cleaner Orbits',
+                          desc: 'Fix and refuel existing satellites instead of abandoning them as dangerous space debris.'
+                        },
+                        {
+                          glyph: GlyphStar,
+                          tag: 'Values',
+                          title: 'Honest Engineering',
+                          desc: 'Build step-by-step from real lab hardware and report only what our experiments prove.'
+                        }
+                      ].map((c) => {
+                        const G = c.glyph;
+                        return (
+                          <div
+                            key={c.tag}
+                            className="rounded-xl linear-card p-6 space-y-3"
+                          >
+                            <div className="flex items-center justify-between text-[#CFCBBF]">
+                              <span className="text-xs font-semibold uppercase tracking-wider text-[#CFCBBF]/80">
+                                {c.tag}
+                              </span>
+                              <G className="w-5 h-5" />
+                            </div>
+                            <h3 className="font-display text-xl font-bold text-white">{c.title}</h3>
+                            <p className="text-base text-[#F5F5F7]/80 leading-relaxed">{c.desc}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+
+                {/* 3. OUR STORY + TEAM & LAB PHOTOS */}
+                <section className="reveal py-16 sm:py-20">
+                  <div className="wrap space-y-8">
+                    <div className="max-w-2xl space-y-3">
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Our Story
+                      </h2>
+                      <p className="text-base sm:text-lg text-[#F5F5F7]/85 leading-relaxed">
+                        We are <strong className="text-white">Shanice and Tiffany</strong>. After competing in VEX Robotics and training bimanual robotic arms at <strong className="text-white">HKU&apos;s InfoBodied AI Lab</strong>, classroom radiation physics and Hong Kong&apos;s first astronaut inspired us to bring human-intent AI robotics to orbital repair.
+                      </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {teamPhotos.map((photo) => (
+                        <SmartPhotoCard
+                          key={photo.id}
+                          item={photo}
+                          editMode={editMediaMode}
+                          onUpdate={updateTeamPhoto}
+                          onExpand={setLightboxItem}
+                          onImageLoaded={markPhotoLoaded}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Official YouTube Innovation Video Preview on Home too */}
+                    <div className="pt-6 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                          Watch Our Innovation Video
+                        </h3>
+                        <button
+                          onClick={() => navigatePage('innovation')}
+                          className="text-sm font-semibold text-[#CFCBBF] hover:text-white"
+                        >
+                          See Lab Demos &rarr;
+                        </button>
+                      </div>
+                      <div className="rounded-xl linear-card p-3">
+                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
+                          <PitchVideoEmbed videoUrl={pitchVideoUrl} />
+                        </div>
+                        {pitchWatchUrl && (
+                          <a
+                            href={pitchWatchUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 pt-2 text-xs font-semibold text-[#CFCBBF] hover:text-white"
+                          >
+                            Watch on YouTube
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            )}
+
+            {/* =================================================================
+                TAB 2: OUR INNOVATION — YOUTUBE VIDEO + 5 SIGNALS + LAB MEDIA
+            ================================================================= */}
+            {activePage === 'innovation' && (
+              <section className="reveal py-14 sm:py-20">
+                <div className="wrap space-y-16">
+                  {/* Header + Embedded YouTube Innovation Video */}
+                  <div className="space-y-6">
+                    <div className="max-w-2xl space-y-2">
+                      <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#CFCBBF]">
+                        <GlyphHex className="w-4 h-4" />
+                        <span>Our Innovation</span>
+                      </div>
+                      <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">
+                        Teaching Robots Human Intent
+                      </h1>
+                      <p className="text-base sm:text-lg text-[#F5F5F7]/80">
+                        Our Vision-Language-Action Model (VLAM) learns from both human biosignals and robotic motion to adapt to glare, movement, and delicate parts.
+                      </p>
+                    </div>
+
+                    {/* Official YouTube Innovation Video */}
+                    <div className="rounded-xl linear-card p-3 sm:p-4 space-y-3">
+                      <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
+                        <PitchVideoEmbed videoUrl={pitchVideoUrl} />
+                      </div>
+                      {pitchWatchUrl && (
+                        <a
+                          href={pitchWatchUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CFCBBF] hover:text-white"
+                        >
+                          Watch on YouTube
+                        </a>
+                      )}
+                      {editMediaMode && (
+                        <input
+                          type="text"
+                          value={pitchVideoUrl}
+                          onChange={(e) => setPitchVideoUrl(e.target.value)}
+                          placeholder="YouTube or Bilibili video URL"
+                          className="w-full px-3 py-2 rounded-lg bg-[#050714] border border-white/15 text-sm text-white"
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  {/* 5 Multimodal Signals — Super Clean Interactive Pills */}
+                  <div className="space-y-5">
+                    <h2 className="font-display text-2xl font-bold text-white">
+                      5 Signals Fused Into One AI Model
+                    </h2>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                      {DATA_STREAMS.map((s) => {
+                        const Icon = s.icon;
+                        const active = activeStream.id === s.id;
+                        return (
+                          <button
+                            key={s.id}
+                            onClick={() => setActiveStream(s)}
+                            className={`p-4 rounded-xl border text-left transition space-y-2 ${
+                              active
+                                ? 'bg-[#313E5E] border-[#CFCBBF] text-white'
+                                : 'bg-[#1B2340]/35 border-white/10 text-[#F5F5F7]/75 hover:bg-[#1B2340]/70'
+                            }`}
+                          >
+                            <Icon className="w-5 h-5 text-[#CFCBBF]" />
+                            <div className="font-display text-sm font-semibold">{s.name}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="rounded-2xl bg-[#1B2340]/50 border border-[#CFCBBF]/30 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="font-display text-lg font-bold text-white">{activeStream.name}</div>
+                        <p className="text-base text-[#F5F5F7]/85">{activeStream.summary}</p>
+                      </div>
+                      <div className="px-4 py-2.5 rounded-xl bg-[#050714]/80 border border-[#CFCBBF]/30 text-sm font-medium text-[#CFCBBF] sm:max-w-xs">
+                        {activeStream.why}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3 Real Hardware & Task Photos */}
+                  <div className="space-y-5">
+                    <h2 className="font-display text-2xl font-bold text-white">
+                      Hardware &amp; Rotating-Platform Tasks
+                    </h2>
+                    <div className="grid md:grid-cols-3 gap-6">
+                      {innovationPhotos.map((slot) => (
+                        <SmartPhotoCard
+                          key={slot.id}
+                          item={slot}
+                          editMode={editMediaMode}
+                          onUpdate={updateInnovationPhoto}
+                          onExpand={setLightboxItem}
+                          onImageLoaded={markPhotoLoaded}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 2 Lab Videos: Eye-Gaze Overlay & Master-Puppet Teleoperation */}
+                  <div className="space-y-5">
+                    <h2 className="font-display text-2xl font-bold text-white">
+                      Eye-Gaze &amp; Teleoperation Demos
+                    </h2>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {labVideos
+                        .filter((v) => v.page === 'innovation')
+                        .map((vid) => (
+                          <SmartVideoCard
+                            key={vid.id}
+                            item={vid}
+                            editMode={editMediaMode}
+                            onUpdate={updateLabVideo}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* =================================================================
+                TAB 3: OUR PROGRESSION — 4 STAGES + LAB CLIPS + SPINNING RIG
+            ================================================================= */}
+            {activePage === 'progression' && (
+              <section className="reveal py-14 sm:py-20">
+                <div className="wrap space-y-16">
+                  <div className="max-w-2xl space-y-2">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#CFCBBF]">
+                      <GlyphRadar className="w-4 h-4" />
+                      <span>Our Progression</span>
+                    </div>
+                    <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">
+                      From Lab Rig to Orbit
+                    </h1>
+                    <p className="text-base sm:text-lg text-[#F5F5F7]/80">
+                      Step-by-step validation using our bimanual arm and motorized spinning microgravity platform.
+                    </p>
+                  </div>
+
+                  {/* 4 Crisp Validation Steps */}
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {[
+                      { num: '01', title: 'Baseline Model', desc: 'Train arm on motion trajectories alone using ROS and OpenPI.' },
+                      { num: '02', title: 'Add Biosignals', desc: 'Fuse Eye Gaze, EMG, and EEG to measure accuracy gains.' },
+                      { num: '03', title: 'Glare & Noise', desc: 'Test stability under harsh lighting and visual distractions.' },
+                      { num: '04', title: 'Spinning Rig', desc: 'Run gear and component tasks on our rotating platform.' }
+                    ].map((st) => (
+                      <div
+                        key={st.num}
+                        className="rounded-xl linear-card p-6 space-y-2"
+                      >
+                        <div className="font-mono-clean text-xs font-semibold text-[#CFCBBF]">
+                          STEP {st.num}
+                        </div>
+                        <h3 className="font-display text-lg font-bold text-white">{st.title}</h3>
+                        <p className="text-sm text-[#F5F5F7]/80 leading-relaxed">{st.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* 2 Progression Lab Videos: Spinning Rig Gear Task & ROS Coding */}
+                  <div className="space-y-5">
+                    <h2 className="font-display text-2xl font-bold text-white">
+                      Lab Testing &amp; ROS Data Collection
+                    </h2>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {labVideos
+                        .filter((v) => v.page === 'progression')
+                        .map((vid) => (
+                          <SmartVideoCard
+                            key={vid.id}
+                            item={vid}
+                            editMode={editMediaMode}
+                            onUpdate={updateLabVideo}
+                          />
+                        ))}
+                    </div>
+                  </div>
+
+                  {/* Clean, Minimalist Spinning Rig Simulator */}
+                  <div className="rounded-xl linear-card p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-5 rounded-xl bg-[#050714] border border-white/[0.08] p-4 flex flex-col items-center">
+                      <svg viewBox="0 0 280 180" className="w-full max-w-xs h-auto">
+                        <circle cx="140" cy="90" r="72" fill="none" stroke="#6A717B" strokeOpacity="0.35" strokeDasharray="4 4" />
+                        <g
+                          style={{
+                            transformOrigin: '140px 90px',
+                            animation: isSpinning ? `spinRig ${Math.max(2.2, 26 / Math.max(4, rpmLevel))}s linear infinite` : 'none'
+                          }}
+                        >
+                          <circle cx="140" cy="90" r="56" fill="rgba(27,35,64,0.8)" stroke="#CFCBBF" strokeWidth="1.8" />
+                          <rect x="128" y="78" width="24" height="24" rx="4" fill="#050714" stroke="#CFCBBF" strokeWidth="1.6" />
+                          <path d="M 152 90 L 174 75 L 184 87" fill="none" stroke="#CFCBBF" strokeWidth="3" />
+                          <rect x="181" y="78" width="12" height="22" rx="2" fill="#313E5E" stroke="#CFCBBF" strokeWidth="1.4" />
+                        </g>
+                      </svg>
+                      <button
+                        onClick={() => setIsSpinning(!isSpinning)}
+                        className="mt-2 px-3.5 py-1.5 rounded-lg bg-[#1B2340] text-xs font-medium text-white"
+                      >
+                        {isSpinning ? 'Pause Turntable' : 'Spin Turntable'}
+                      </button>
+                    </div>
+
+                    <div className="lg:col-span-7 space-y-5">
+                      <div>
+                        <h3 className="font-display text-xl font-bold text-white">
+                          Expected Stability Under Glare &amp; Rotation
+                        </h3>
+                        <p className="text-sm text-[#F5F5F7]/75 mt-1">
+                          Target hypothesis comparing motion-only AI against our 5-signal VLAM.
+                        </p>
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="p-3.5 rounded-xl bg-[#050714]/70 border border-white/[0.08] space-y-1.5">
+                          <div className="flex justify-between text-xs font-medium">
+                            <span className="text-[#F5F5F7]/70">Turntable Speed</span>
+                            <span className="text-[#CFCBBF]">{rpmLevel} RPM</span>
+                          </div>
+                          <input type="range" min="5" max="35" value={rpmLevel} onChange={(e) => setRpmLevel(Number(e.target.value))} className="w-full accent-[#CFCBBF]" />
+                        </div>
+                        <div className="p-3.5 rounded-xl bg-[#050714]/70 border border-white/[0.08] space-y-1.5">
+                          <div className="flex justify-between text-xs font-medium">
+                            <span className="text-[#F5F5F7]/70">Orbital Glare</span>
+                            <span className="text-[#CFCBBF]">{glareLevel}%</span>
+                          </div>
+                          <input type="range" min="10" max="95" value={glareLevel} onChange={(e) => setGlareLevel(Number(e.target.value))} className="w-full accent-[#CFCBBF]" />
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 text-sm">
+                        <div>
+                          <div className="flex justify-between mb-1">
+                            <span className="text-[#F5F5F7]/70">Motion-Only Baseline</span>
+                            <span className="font-semibold">{simulatedMetrics.baseline}%</span>
+                          </div>
+                          <div className="h-2.5 rounded-full bg-[#050714] overflow-hidden">
+                            <div className="h-full bg-[#6A717B]" style={{ width: `${simulatedMetrics.baseline}%` }} />
+                          </div>
+                        </div>
+                        <div>
+                          <div className="flex justify-between mb-1 text-[#CFCBBF]">
+                            <span className="font-semibold">5-Signal VLAM (Ours)</span>
+                            <span className="font-bold">{simulatedMetrics.multimodal}% (+{simulatedMetrics.gain}%)</span>
+                          </div>
+                          <div className="h-2.5 rounded-full bg-[#050714] overflow-hidden">
+                            <div className="h-full bg-[#CFCBBF]" style={{ width: `${simulatedMetrics.multimodal}%` }} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* =================================================================
+                TAB 4: CONTACT US — SIMPLE & DIRECT
+            ================================================================= */}
+            {activePage === 'contact' && (
+              <section className="reveal py-14 sm:py-24">
+                <div className="wrap space-y-10">
+                  <div className="max-w-xl space-y-2">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#CFCBBF]">
+                      <GlyphStar className="w-4 h-4" />
+                      <span>Contact Us</span>
+                    </div>
+                    <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">
+                      Get in Touch
+                    </h1>
+                    <p className="text-base sm:text-lg text-[#F5F5F7]/80">
+                      Questions about our VLAM setup, pilot partnerships, or Conrad Challenge submission? Reach out anytime.
+                    </p>
+                  </div>
+
+                  <div className="grid lg:grid-cols-12 gap-8">
+                    <div className="lg:col-span-5 space-y-5">
+                      {[
+                        { name: 'Tiffany', email: 'ps20245047@student.vsa.edu.hk' },
+                        { name: 'Shanice', email: 'ps20173020@student.vsa.edu.hk' }
+                      ].map((person) => (
+                        <div
+                          key={person.email}
+                          className="rounded-xl linear-card p-6 space-y-3"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#CFCBBF]">
+                              {person.name}
+                            </span>
+                            <span className="text-[11px] text-[#F5F5F7]/50">Co-founder</span>
+                          </div>
+                          <div className="font-display text-base sm:text-lg font-bold text-white break-all">
+                            {person.email}
+                          </div>
+                          <div className="flex flex-wrap gap-2.5">
+                            <a
+                              href={`mailto:${person.email}?subject=Embodied%20AI`}
+                              className="px-4 py-2 rounded-lg bg-[#CFCBBF] text-[#050714] text-xs font-semibold"
+                            >
+                              Send Email
+                            </a>
+                            <a
+                              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}&su=Embodied%20AI`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2 rounded-lg bg-[#1B2340] border border-white/15 text-xs font-medium text-white"
+                            >
+                              Gmail
+                            </a>
+                            <button
+                              onClick={() => {
+                                navigator.clipboard?.writeText(person.email);
+                                setCopiedEmail(true);
+                                setTimeout(() => setCopiedEmail(false), 2000);
+                              }}
+                              className="px-4 py-2 rounded-lg bg-[#1B2340] border border-white/15 text-xs font-medium text-white"
+                            >
+                              {copiedEmail ? 'Copied!' : 'Copy'}
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+
+                      <div className="rounded-2xl bg-[#1B2340]/30 border border-white/[0.08] p-5 space-y-3">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#F5F5F7]/70">
+                          Judge Resources
+                        </div>
+                        <div className="flex flex-wrap gap-2.5">
+                          <button
+                            onClick={() => setBriefOpen(true)}
+                            className="px-3.5 py-2 rounded-lg bg-[#313E5E] text-xs font-semibold text-white"
+                          >
+                            Innovation Brief Summary
+                          </button>
+                          <button
+                            onClick={() => setBrandOpen(true)}
+                            className="px-3.5 py-2 rounded-lg bg-[#1B2340] border border-white/15 text-xs font-medium text-white"
+                          >
+                            Brand Palette
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const to = 'ps20245047@student.vsa.edu.hk,ps20173020@student.vsa.edu.hk';
+                        const subj = encodeURIComponent(`Embodied AI Inquiry from ${contactForm.name || 'Visitor'}`);
+                        const body = encodeURIComponent(`Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\n${contactForm.message}`);
+                        const win = window.open(
+                          `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${subj}&body=${body}`,
+                          '_blank',
+                          'noopener,noreferrer'
+                        );
+                        if (!win) {
+                          window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+                        }
+                      }}
+                      className="lg:col-span-7 rounded-xl linear-card p-6 sm:p-8 space-y-4"
+                    >
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-medium text-[#F5F5F7]/75">Name</label>
+                          <input
+                            type="text"
+                            value={contactForm.name}
+                            onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                            placeholder="Your name"
+                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#050714] border border-white/15 text-sm text-white focus:outline-none focus:border-[#CFCBBF]"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-medium text-[#F5F5F7]/75">Email</label>
+                          <input
+                            type="email"
+                            value={contactForm.email}
+                            onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                            placeholder="you@example.com"
+                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#050714] border border-white/15 text-sm text-white focus:outline-none focus:border-[#CFCBBF]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-medium text-[#F5F5F7]/75">Message</label>
+                        <textarea
+                          rows="4"
+                          value={contactForm.message}
+                          onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                          placeholder="How can we collaborate?"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#050714] border border-white/15 text-sm text-white focus:outline-none focus:border-[#CFCBBF]"
+                        />
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="submit"
+                          className="px-6 py-3 rounded-xl bg-[#CFCBBF] hover:bg-white text-[#050714] text-sm font-semibold transition"
+                        >
+                          Send Message
+                        </button>
+                        <span className="text-xs text-[#F5F5F7]/50">
+                          Opens Gmail or your mail app. Nothing is stored on this site.
+                        </span>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </section>
+            )}
+          </main>
+
+          {/* SIMPLE FOOTER */}
+          <footer className="border-t border-white/[0.08] py-6 bg-[#050714]">
+            <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F5F7]/60">
+              <div className="flex items-center gap-2 text-white font-medium">
+                <EmbodiedEmblem className="w-5 h-5" />
+                <span>Embodied AI &copy; {new Date().getFullYear()}</span>
+              </div>
+              <div className="flex gap-5">
+                {NAV_TABS.map((t) => (
+                  <button key={t.id} onClick={() => navigatePage(t.id)} className="hover:text-white">
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </footer>
+
+          {/* PHOTO LIGHTBOX */}
+          {lightboxItem && (
+            <div
+              className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+              onClick={() => setLightboxItem(null)}
+            >
+              <div
+                className="max-w-4xl w-full rounded-2xl bg-[#050714] border border-white/20 p-5 space-y-3"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-white">{lightboxItem.title}</h3>
+                    <p className="text-sm text-[#F5F5F7]/75">{lightboxItem.caption}</p>
+                  </div>
+                  <button
+                    onClick={() => setLightboxItem(null)}
+                    className="px-3 py-1 rounded-lg bg-[#1B2340] text-sm text-white"
+                  >
+                    Close
+                  </button>
+                </div>
+                <img
+                  src={lightboxItem.resolvedUrl || lightboxItem.imageUrl}
+                  alt={lightboxItem.title}
+                  className="max-h-[75vh] mx-auto rounded-lg object-contain"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* BRAND PALETTE MODAL */}
+          {brandOpen && (
+            <div
+              className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+              onClick={() => setBrandOpen(false)}
+            >
+              <div
+                className="max-w-lg w-full rounded-2xl bg-[#050714] border border-white/20 p-6 space-y-5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display text-xl font-bold text-white">Embodied AI Brand Palette</h3>
+                  <button onClick={() => setBrandOpen(false)} className="text-sm text-[#CFCBBF]">Close</button>
+                </div>
+                <div className="grid grid-cols-5 rounded-xl overflow-hidden border border-white/15">
+                  {BRAND_PALETTE.map((sw) => (
+                    <div key={sw.hex}>
+                      <div className="h-16" style={{ backgroundColor: sw.hex }} />
+                      <div className="p-2 bg-[#1B2340]/60 text-[11px] font-mono-clean text-white">
+                        {sw.hex}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-sm text-[#F5F5F7]/80">
+                  Typography: <strong>Plus Jakarta Sans</strong> &amp; <strong>Inter</strong> for clean, high-contrast readability across desktop and mobile.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* CONCISE BRIEF DRAWER */}
+          {briefOpen && (
+            <div className="fixed inset-0 z-50 bg-black/80 flex justify-end" onClick={() => setBriefOpen(false)}>
+              <div
+                className="w-full max-w-xl bg-[#050714] border-l border-white/15 h-full p-6 overflow-y-auto space-y-4"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+                  <h3 className="font-display text-xl font-bold text-white">Innovation Brief Overview</h3>
+                  <button onClick={() => setBriefOpen(false)} className="px-3 py-1 rounded-lg bg-[#1B2340] text-xs text-white">
+                    Close
+                  </button>
+                </div>
+                {BRIEF_SUMMARY.map((b) => (
+                  <div key={b.num} className="p-4 rounded-xl bg-[#1B2340]/45 border border-white/[0.08] space-y-1">
+                    <div className="text-xs font-semibold text-[#CFCBBF]">{b.num}. {b.title}</div>
+                    <p className="text-sm text-[#F5F5F7]/85 leading-relaxed">{b.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    );
+  </script>
+</body>
+</html>
